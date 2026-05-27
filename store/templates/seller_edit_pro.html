@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Edit Products</title>
+
+    <script src="https://cdn.tailwindcss.com"></script>
+</head>
+    
+<body class="bg-gray-100 flex justify-center items-center min-h-screen">
+    
+
+
+    <div class="bg-white shadow-2xl rounded-2xl p-10 w-full max-w-md">
+
+        <h1 class="text-3xl font-bold text-center text-blue-600 mb-8">
+            Edit Product
+        </h1>
+
+        {% for x in product_data %}
+
+        <form action="/edit_product/{{ product_id  }}/"
+              method="POST"
+              enctype="multipart/form-data"
+              class="space-y-5">
+
+            {% csrf_token %}
+
+            <div class="flex justify-center">
+                <img src="{{ x.pro_img.url }}"
+                     alt=""
+                     class="w-40 h-40 object-cover rounded-xl shadow-md">
+            </div>
+
+            <input type="hidden"
+                   name="p_id"
+                   value="{{ product_id }}">
+
+            <div>
+                <label class="block mb-2 font-semibold text-gray-700">
+                    Product Name
+                </label>
+
+                <input type="text"
+                       name="name"
+                       value="{{ x.pro_name }}"
+                       class="w-full border border-gray-300 rounded-lg p-3 focus:outline-none focus:ring-2 focus:ring-blue-400">
+            </div>
+
+            <div>
+                <label class="block mb-2 font-semibold text-gray-700">
+                    Product Amount
+                </label>
+
+                <input type="number"
+                       name="price"
+                       value="{{ x.pro_price }}"
+                       class="w-full border border-gray-300 rounded-lg p-3 focus:outline-none focus:ring-2 focus:ring-blue-400">
+            </div>
+
+            <div>
+                <label class="block mb-2 font-semibold text-gray-700">
+                    Quantity
+                </label>
+
+                <input type="number"
+                       name="quantity"
+                       value="{{ x.pro_qnty }}"
+                       class="w-full border border-gray-300 rounded-lg p-3 focus:outline-none focus:ring-2 focus:ring-blue-400">
+            </div>
+
+            <button type="submit" 
+                    class="w-full bg-blue-500 hover:bg-blue-600 text-white font-semibold py-3 rounded-lg transition duration-300">
+                Update Product
+            </button>
+
+        </form>
+
+        {% endfor %}
+
+    </div>
+
+</body>
+</html>

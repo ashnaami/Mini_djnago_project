@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Users</title>
+
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+</head>
+
+<body class="bg-gray-100 min-h-screen p-8">
+
+     <a href="/admin_dashboard/" class="fixed top-5 right-5 bg-gray-200 hover:bg-gray-300 text-gray-800 px-6 py-3 rounded-xl font-semibold transition duration-300">
+            Back
+        </a>
+
+    <div class="max-w-6xl mx-auto">
+
+        <!-- Heading -->
+        <h1 class="text-4xl font-bold text-gray-800 mb-8">
+            ALL USERS
+        </h1>
+
+        <!-- Table Container -->
+        <div class="bg-white shadow-lg rounded-xl overflow-hidden">
+
+            <table class="w-full text-left border-collapse">
+
+                <!-- Table Head -->
+                <thead class="bg-red-800 text-white">
+                    <tr>
+                        <th class="p-4">Name</th>
+                        <th class="p-4">Phone</th>
+                        <th class="p-4">Email</th>
+                        <th class="p-4">Password</th>
+                        <th class="p-4">Role</th>
+                    </tr>
+                </thead>
+
+                <!-- Table Body -->
+                <tbody>
+
+                    {% for x in user_data %}
+
+                    <tr class="border-b hover:bg-gray-100 transition">
+
+                        <td class="p-4 font-semibold text-gray-700">
+                            {{ x.name }}
+                        </td>
+
+                        <td class="p-4 text-gray-600">
+                            {{ x.phone }}
+                        </td>
+
+                        <td class="p-4 text-gray-600">
+                            {{ x.email }}
+                        </td>
+
+                        <td class="p-4 text-red-500 font-medium">
+                            {{ x.password }}
+                        </td>
+
+                        <td class="p-4">
+
+                            {% if x.user_role == 'admin' %}
+
+                            <span class="bg-red-100 text-red-700 px-3 py-1 rounded-full text-sm font-medium">
+                                {{ x.user_role }}
+                            </span>
+
+                            {% elif x.user_role == 'seller' %}
+
+                            <span class="bg-blue-100 text-blue-700 px-3 py-1 rounded-full text-sm font-medium">
+                                {{ x.user_role }}
+                            </span>
+
+                            {% else %}
+
+                            <span class="bg-green-100 text-green-700 px-3 py-1 rounded-full text-sm font-medium">
+                                {{ x.user_role }}
+                            </span>
+
+                            {% endif %}
+
+                        </td>
+
+                    </tr>
+
+                    {% endfor %}
+
+                </tbody>
+
+            </table>
+
+        </div>
+
+    </div>
+
+</body>
+</html>

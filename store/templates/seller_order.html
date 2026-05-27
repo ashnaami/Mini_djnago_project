@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Orders</title>
+
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+</head>
+
+<body class="bg-gray-100 min-h-screen p-8">
+
+    <!-- Heading -->
+    <div class="max-w-6xl mx-auto">
+        
+        <h1 class="text-4xl font-bold text-gray-800 mb-6">
+            ALL ORDERS
+        </h1>
+
+        <a href="/seller_dashboard/" class="fixed top-5 right-5 bg-gray-200 hover:bg-gray-300 text-gray-800 px-6 py-3 rounded-xl font-semibold transition duration-300">
+            Back
+        </a>
+
+        <!-- Table Container -->
+        <div class="bg-white shadow-lg rounded-xl overflow-hidden">
+
+            <table class="w-full text-left border-collapse">
+
+                <!-- Table Head -->
+                <thead class="bg-green-800 text-white">
+                    <tr>
+                        <th class="p-4">Order ID</th>
+                        <th class="p-4">User</th>
+                        <th class="p-4">Total Price</th>
+                        <th class="p-4">Payment Status</th>
+                        <th class="p-4">Order Status</th>
+                    </tr>
+                </thead>
+
+                <!-- Table Body -->
+                <tbody>
+
+                    {% for x in order_data %}
+
+                    <tr class="border-b hover:bg-gray-100 transition">
+
+                        <td class="p-4 font-semibold">
+                            #{{ x.id }}
+                        </td>
+
+                        <td class="p-4">
+                            {{ x.user_id.name }}
+                        </td>
+
+                        <td class="p-4 text-green-600 font-semibold">
+                            ₹{{ x.total_amount }}
+                        </td>
+
+                        <td class="p-4">
+
+                            {% if x.payment_status == 'paid' %}
+
+                            <span class="bg-green-100 text-green-700 px-3 py-1 rounded-full text-sm font-medium">
+                                {{ x.payment_status }}
+                            </span>
+
+                            {% else %}
+
+                            <span class="bg-red-100 text-red-700 px-3 py-1 rounded-full text-sm font-medium">
+                                {{ x.payment_status }}
+                            </span>
+
+                            {% endif %}
+
+                        </td>
+
+                        <td class="p-4">
+
+                            {% if x.status == 'pending' %}
+
+                            <span class="bg-yellow-100 text-yellow-700 px-3 py-1 rounded-full text-sm font-medium">
+                                {{ x.status }}
+                            </span>
+
+                            {% elif x.status == 'dispatched' %}
+
+                            <span class="bg-blue-100 text-blue-700 px-3 py-1 rounded-full text-sm font-medium">
+                                {{ x.status }}
+                            </span>
+
+                            {% else %}
+
+                            <span class="bg-gray-200 text-gray-700 px-3 py-1 rounded-full text-sm font-medium">
+                                {{ x.status }}
+                            </span>
+
+                            {% endif %}
+
+                        </td>
+
+                    </tr>
+
+                    {% endfor %}
+
+                </tbody>
+
+            </table>
+
+        </div>
+        
+
+    </div>
+
+</body>
+</html>

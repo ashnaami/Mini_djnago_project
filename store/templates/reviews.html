@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Website Review</title>
+
+    <script src="https://cdn.tailwindcss.com"></script>
+</head>
+
+<body class="bg-gray-100 min-h-screen flex items-center justify-center p-6">
+    <a href="/home/" class="fixed top-5 right-5 bg-gray-200 hover:bg-gray-300 text-gray-800 px-6 py-3 rounded-xl font-semibold transition duration-300">
+            Back
+        </a>
+
+    <div class="bg-white shadow-2xl rounded-2xl p-8 w-full max-w-xl">
+
+        <h1 class="text-3xl font-bold text-center text-gray-800 mb-2">
+            Website Review
+        </h1>
+
+        <p class="text-center text-gray-500 mb-8">
+            Tell us about your experience
+        </p>
+
+        <form method="POST">
+
+            {% csrf_token %}
+
+            <!-- Rating -->
+            <div class="mb-6">
+
+                <label class="block text-gray-700 font-semibold mb-2">
+                    Rating
+                </label>
+
+                <select
+                    name="rating"
+                    required
+                    class="w-full border border-gray-300 rounded-lg px-4 py-3 focus:outline-none focus:ring-2 focus:ring-green-500"
+                >
+                    <option value="">Select Rating</option>
+                    <option value="1">1 Star</option>
+                    <option value="2">2 Stars</option>
+                    <option value="3">3 Stars</option>
+                    <option value="4">4 Stars</option>
+                    <option value="5">5 Stars</option>
+                </select>
+
+            </div>
+
+            <!-- Review -->
+            <div class="mb-6">
+
+                <label class="block text-gray-700 font-semibold mb-2">
+                    Your Review
+                </label>
+
+                <textarea
+                    name="review"
+                    rows="5"
+                    placeholder="Write your experience here..."
+                    required
+                    class="w-full border border-gray-300 rounded-lg px-4 py-3 focus:outline-none focus:ring-2 focus:ring-green-500"
+                ></textarea>
+
+            </div>
+
+            <!-- Submit Button -->
+            <button
+                type="submit"
+                class="w-full bg-green-600 text-white py-3 rounded-lg hover:bg-green-700 transition duration-300 font-semibold"
+            >
+                Submit Review
+            </button>
+
+        </form>
+
+    </div>
+
+</body>
+</html>

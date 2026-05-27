@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Reviews</title>
+
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+</head>
+
+<body class="bg-gray-100 min-h-screen p-8">
+
+     <a href="/admin_dashboard/" class="fixed top-5 right-5 bg-gray-200 hover:bg-gray-300 text-gray-800 px-6 py-3 rounded-xl font-semibold transition duration-300">
+            Back
+        </a>
+
+    <div class="max-w-6xl mx-auto">
+
+        <!-- Heading -->
+        <h1 class="text-4xl font-bold text-gray-800 mb-8">
+            Reviews
+        </h1>
+
+        <!-- Table Container -->
+        <div class="bg-white shadow-lg rounded-xl overflow-hidden">
+
+            <table class="w-full text-left border-collapse">
+
+                <!-- Table Head -->
+                <thead class="bg-red-800 text-white">
+                    <tr>
+                        <th class="p-4">User Id</th>
+                        <th class="p-4">Review</th>
+                        <th class="p-4">Rating</th>
+                        <th class="p-4">Date</th>
+                        
+                    </tr>
+                </thead>
+
+                <!-- Table Body -->
+                <tbody>
+
+                    {% for x in review_data %}
+
+                    <tr class="border-b hover:bg-gray-100 transition">
+
+                        <td class="p-4 font-semibold text-gray-700">
+                            {{ x.user_id }}
+                        </td>
+
+                        <td class="p-4 text-gray-600">
+                            {{ x.review }}
+                        </td>
+
+                        <td class="p-4 text-gray-600">
+                            {{ x.rating }}
+                        </td>
+
+                        <td class="p-4 text-red-500 font-medium">
+                            {{ x.date }}
+                        </td>
+
+                    </tr>
+
+                    {% endfor %}
+
+                </tbody>
+
+            </table>
+
+        </div>
+
+    </div>
+
+</body>
+</html>

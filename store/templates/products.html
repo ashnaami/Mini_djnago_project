@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Products</title>
+</head>
+<body>
+    <h1>PRODUCTS</h1>
+    <table border="2">
+        <tr>
+            <th>Name</th>
+            <th>Price</th>
+            <th>Quantity</th>
+            <th>Image</th>
+            <th></th>
+            
+        </tr>
+        {% for x in user_view_pro %}
+        <tr>
+            <td>{{ x.product_name }}</td>
+            <td>{{ x.product_price }}</td>
+            <td>{{ x.quantity }}</td>
+            <td><img src="{{ x.product_img.url }}" alt="" width="150px" height="150px"></td>
+            <td><a href="/product_details/?id={{ x.id }}">Add to cart</a></td>
+        
+        </tr>
+        {% endfor %}
+    </table>
+    
+</body>
+</html>

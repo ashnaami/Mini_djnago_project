@@ -1,0 +1,216 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Shopsphere</title>
+
+    <script src="https://cdn.tailwindcss.com"></script>
+</head>
+
+<body class="bg-gray-300">
+
+<!-- NAVBAR -->
+<nav class="bg-white shadow-md">
+    <div class="max-w-7xl mx-auto px-4 py-3 flex justify-between items-center">
+
+        <h1 class="text-2xl font-bold text-blue-600">
+            ShopSphere
+        </h1>
+
+        <div class="space-x-6 hidden md:block">
+            <a href="/home/" class="text-gray-700 hover:text-blue-600">
+                Home
+            </a>
+
+            <a href="#" class="text-gray-700 hover:text-blue-600">
+                Products
+            </a>
+
+            <a href="/view_cart/" class="text-gray-700 hover:text-blue-600">
+                Cart
+            </a>
+
+            <a href="/review/" class="text-gray-700 hover:text-blue-600">
+                Review
+            </a>
+        </div>
+
+        <a href="/logout/"
+           class="bg-blue-600 text-white px-4 py-2 rounded-lg hover:bg-blue-300">
+            Logout
+        </a>
+
+    </div>
+</nav>
+
+<!-- MESSAGE SECTION -->
+{% if messages %}
+
+    {% for message in messages %}
+
+        <div class="fixed top-5 right-5 bg-green-500 text-white px-6 py-3 rounded-lg shadow-lg z-50">
+
+            {{ message }}
+
+        </div>
+
+    {% endfor %}
+
+{% endif %}
+
+<!-- HERO SECTION -->
+<section class="bg-blue-600 text-white py-16 text-center">
+
+    <h2 class="text-4xl font-bold mb-4">
+        Welcome to Shopsphere
+    </h2>
+
+    <p class="text-lg">
+        Best products at the best prices
+    </p>
+
+    <!-- <button class="mt-6 bg-white text-blue-600 px-6 py-2 rounded-lg font-semibold hover:bg-gray-200">
+        Shop Now
+    </button> -->
+
+</section>
+
+<!-- PRODUCTS SECTION -->
+<section class="max-w-7xl mx-auto px-4 py-16">
+
+    <h2 class="text-3xl font-bold mb-10 text-center text-blue-800">
+        Featured Products
+    </h2>
+
+    <!-- PRODUCTS GRID -->
+    <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-8">
+
+        {% for x in products %}
+
+        <!-- PRODUCT CARD -->
+        <div class="bg-white p-5 rounded-2xl shadow-md hover:shadow-xl transition duration-300">
+
+            <!-- PRODUCT IMAGE -->
+            <a href="/product_details/{{ x.id }}/">
+
+                <img 
+                    src="{{ x.pro_img.url }}"
+                    alt="Product Image"
+                    class="w-full h-56 object-cover rounded-xl hover:scale-105 transition duration-300"
+                >
+
+            </a>
+
+            <!-- PRODUCT NAME -->
+            <h3 class="mt-4 text-lg font-semibold text-gray-700">
+                {{ x.pro_name }}
+            </h3>
+
+            <!-- PRODUCT PRICE -->
+            <p class="text-rose-400 font-bold text-xl mt-2">
+                ₹ {{ x.pro_price }}
+            </p>
+
+            <!-- PRODUCT QUANTITY -->
+            <p class="text-gray-500 mt-1">
+                Available Quantity: {{ x.pro_qnty }}
+            </p>
+
+            <!-- BUTTON SECTION -->
+            <div class="flex gap-3 mt-4">
+
+                <!-- VIEW BUTTON -->
+                <a href="/user_product_details/{{ x.id }}/"
+                class="w-1/2 text-center bg-blue-500 text-white py-2 rounded-full hover:bg-blue-600 flex items-center justify-center mt-[34px]">
+                 View
+                </a>
+                <!-- ADD TO CART FORM -->
+                <form action="/add_to_cart/{{ x.id }}/"
+                      method="GET"
+                      class="w-1/2">
+
+                    <!-- QUANTITY INPUT -->
+                    <input 
+                        type="number"
+                        name="number"
+                        min="1"
+                        max="{{ x.pro_qnty }}"
+                        value="1"
+                        required
+                        class="w-full border border-gray-300 rounded-lg px-3 py-2 mb-2 focus:outline-none focus:ring-2 focus:ring-rose-300"
+                    >
+
+                    <!-- ADD TO CART BUTTON -->
+                    <button 
+                        type="submit"
+                        class="w-full bg-gradient-to-r from-rose-400 to-pink-300 text-white py-2 rounded-full hover:opacity-90"
+                    >
+                        Add to Cart
+                    </button>
+
+                </form>
+
+            </div>
+
+        </div>
+
+        {% endfor %}
+
+    </div>
+
+</section>
+
+<!-- FOOTER -->
+<footer class="bg-gray-900 text-white py-10">
+
+    <div class="max-w-7xl mx-auto px-4 grid md:grid-cols-3 gap-6">
+
+        <!-- ABOUT -->
+        <div>
+
+            <h3 class="font-bold text-lg mb-2">
+                Shopsphere
+            </h3>
+
+            <p>
+                Your one-stop online store for everything.
+            </p>
+
+        </div>
+
+        <!-- CONTACT -->
+        <div>
+
+            <h3 class="font-bold text-lg mb-2">
+                Contact
+            </h3>
+
+            <p>Email: support@shopsphere.com</p>
+
+            <p>Phone: +91 9876543210</p>
+
+        </div>
+
+        <!-- SOCIAL -->
+        <div>
+
+            <h3 class="font-bold text-lg mb-2">
+                Follow Us
+            </h3>
+
+            <p>Instagram | Facebook | Twitter</p>
+
+        </div>
+
+    </div>
+
+    <!-- COPYRIGHT -->
+    <p class="text-center mt-6 text-gray-400">
+        © 2026 E-Shop. All rights reserved.
+    </p>
+
+</footer>
+
+</body>
+</html>
